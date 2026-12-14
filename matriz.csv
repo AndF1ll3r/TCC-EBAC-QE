@@ -1,0 +1,43 @@
+﻿ID;História;Dado;Quando;Então;Técnica;Execução
+C11;Carrinho;estoque disponível;adiciono uma unidade da jaqueta Ingrid;o carrinho exibe uma unidade;P;Web
+C12;Carrinho;carrinho vazio;adiciono 10 unidades da mesma variação de até R$ 90;a quantidade é 10;L;Web
+C13;Carrinho;carrinho vazio;tento incluir 11 unidades de até R$ 90;recebo um aviso e o carrinho fica vazio;L;Web
+C14;Carrinho;subtotal de R$ 199,99;consulto os benefícios;não recebo cupom;L;Manual
+C15;Carrinho;subtotal de R$ 200,00;consulto os benefícios;recebo cupom de 10%;L;Manual
+C16;Carrinho;subtotal de R$ 600,00;consulto os benefícios;recebo cupom de 10%;L;Manual
+C17;Carrinho;subtotal de R$ 600,01;consulto os benefícios;recebo cupom de 15%;L;Manual
+C18;Carrinho;subtotal de R$ 900,00;incluo R$ 90,00;o total chega a R$ 990,00 com direito a cupom de 15%;L;Manual
+C19;Carrinho;subtotal de R$ 990,00;incluo R$ 0,01;o total permanece em R$ 990,00;L;Manual
+C21;Login;conta ativa;informo dados válidos e abro Pedidos;a seção de pedidos fica ativa;D;Web
+C22;Login;conta ativa;informo uma senha incorreta;vejo erro e continuo sem sessão;D;Web
+C23;Login;conta inativa de teste;informo os dados corretos;o acesso é negado;D;Manual
+C24;Login;duas falhas seguidas na conta isolada;erro a senha pela terceira vez;o login fica bloqueado;E;Manual
+C25;Login;bloqueio iniciado há 14 min e 59 s;informo dados válidos;o bloqueio continua;L;Manual
+C26;Login;bloqueio iniciado há 15 min;informo dados válidos;uma sessão é aberta;L;Manual
+C27;Login;cadastro inexistente;informo login e senha inválidos;vejo mensagem de erro;P;Manual
+C31;API de cupons;autenticação administrativa;faço GET na coleção;recebo 200 e lista conforme o contrato;P;API
+C32;API de cupons;código inédito;envio POST com os quatro campos;recebo 201 e os valores enviados;P;API
+C33;API de cupons;cupom criado;faço GET pelo ID;recebo 200 com o mesmo ID e código;P;API
+C34;API de cupons;código existente;repito o POST;recebo erro de conflito ou validação;D;API
+C35;API de cupons;corpo válido;omito um campo obrigatório por vez;recebo erro de validação em cada envio;D;API
+C41;Catálogo de produtos;produtos publicados;abro o catálogo web;vejo ao menos um produto;P;Web
+C42;Catálogo de produtos;jaqueta Ingrid publicada;abro sua página;vejo o nome e o preço em reais;P;Web
+C43;Catálogo de produtos;catálogo web;busco zzqetcc908781;vejo aviso de busca vazia;P;Web
+C44;Catálogo de produtos;app Android conectado;busco Ingrid;encontro Ingrid Running Jacket;P;App
+C45;Catálogo de produtos;app Android conectado;busco zzqetcc908781;vejo mensagem de ausência de produtos;P;App
+C51;Painel Minha Conta;sessão válida;abro Minha Conta;vejo o painel ativo;E;Web
+C52;Painel Minha Conta;visitante sem sessão;abro Minha Conta;vejo o formulário de acesso sem painel privado;E;Web
+C53;Painel Minha Conta;painel aberto;seleciono Pedidos;vejo os meus pedidos;E;Manual
+C54;Painel Minha Conta;painel aberto;saio e recarrego o painel;o sistema exige novo login;E;Manual
+C61;Meus pedidos;conta com dois pedidos conhecidos;abro a lista;vejo os dois números e seus estados corretos;P;Manual
+C62;Meus pedidos;conta sem compras;abro a lista;vejo aviso de lista vazia;P;Manual
+C63;Meus pedidos;pedido de dois itens;abro o detalhe;itens e total conferem com a compra;D;Manual
+C64;Meus pedidos;sessão encerrada;reabro o detalhe salvo;a loja solicita login sem exibir o pedido;E;Manual
+C71;Endereços;sessão ativa;abro Endereços;a seção de endereços fica ativa;E;Web
+C72;Endereços;endereço de teste válido;salvo e reabro a edição;o novo endereço persiste;E;Manual
+C73;Endereços;país Brasil;salvo CEP com sete dígitos;vejo erro de CEP;L;Manual
+C74;Endereços;rua obrigatória;apago a rua e salvo;vejo erro e o endereço anterior é preservado;P;Manual
+C81;Detalhes da conta;sessão ativa;abro Detalhes da conta;a seção de edição fica ativa;E;Web
+C82;Detalhes da conta;perfil de teste;salvo o nome de exibição Ana e reabro;vejo Ana no campo;E;Manual
+C83;Detalhes da conta;perfil válido;salvo o e-mail ana@;vejo erro e o e-mail anterior é mantido;P;Manual
+C84;Detalhes da conta;nome obrigatório;apago o nome e salvo;o sistema solicita o preenchimento;P;Manual

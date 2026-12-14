@@ -1,0 +1,7 @@
+services:
+  wp_db:
+    image: ernestosbarbosa/lojaebacdb:latest
+  wp:
+    image: ernestosbarbosa/lojaebac:latest
+    depends_on: [wp_db]
+    ports: ["127.0.0.1:80:80"]

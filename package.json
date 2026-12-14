@@ -1,0 +1,20 @@
+{
+  "name": "tcc-ebac-qe",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test regras.test.js",
+    "web": "playwright test",
+    "api": "node --test --test-reporter=tap --test-reporter-destination=evidencias/api.tap API/cupons.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@playwright/test": "^1.56.1",
+    "ajv": "^8.20.0",
+    "supertest": "^7.3.2"
+  }
+}

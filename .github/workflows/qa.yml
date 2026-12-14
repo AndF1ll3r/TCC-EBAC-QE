@@ -1,0 +1,59 @@
+name: Qualidade EBAC
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm test
+      - run: python -m py_compile Mobile/test_catalogo.py
+  integrar:
+    needs: validar
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: |
+          docker compose up -d
+          curl --retry 25 --retry-all-errors --retry-delay 4 -fsS http://localhost/produtos/ -o /dev/null
+      - name: Preparar contas descartáveis da cópia local
+        run: |
+          set -eu
+          for pair in "SHOP_PASS user1_ebac" "API_PASS admin_ebac"; do
+            read -r key account <<< "$pair"
+            value=$(openssl rand -hex 20)
+            echo "::add-mask::$value"
+            docker compose exec -T -e ACCOUNT="$account" -e TEMP_PASS="$value" wp php -r '
+              $_SERVER["HTTP_HOST"]="localhost";
+              require "/var/www/html/wp-load.php";
+              $u=get_user_by("login",getenv("ACCOUNT"));
+              if (!$u) exit(1);
+              wp_set_password(getenv("TEMP_PASS"),$u->ID);'
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+      - name: Web
+        id: web
+        run: npm run web
+      - name: API
+        if: always() && steps.web.outcome != 'skipped'
+        run: npm run api
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados
+          path: evidencias/
+          retention-days: 14
