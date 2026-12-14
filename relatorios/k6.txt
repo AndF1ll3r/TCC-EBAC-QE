@@ -1,0 +1,30 @@
+
+     ✓ catalogo 200 e conteúdo
+     ✓ produto 200 e conteúdo
+
+   ✓ checks.........................: 100.00% 974 out of 974
+     data_received..................: 223 MB  1.8 MB/s
+     data_sent......................: 300 kB  2.4 kB/s
+     http_req_blocked...............: avg=41.09µs  min=2.57µs   med=5.88µs   max=7.36ms p(90)=9.29µs   p(95)=31.2µs  
+     http_req_connecting............: avg=14.33µs  min=0s       med=0s       max=2.78ms p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=1.21s    min=90.66ms  med=1.22s    max=3.11s  p(90)=1.88s    p(95)=2.08s   
+       { expected_response:true }...: avg=1.21s    min=90.66ms  med=1.22s    max=3.11s  p(90)=1.88s    p(95)=2.08s   
+     ✗ { rota:catalogo }............: avg=1.13s    min=163.06ms med=1.12s    max=2.64s  p(90)=1.66s    p(95)=1.83s   
+     ✗ { rota:produto }.............: avg=1.36s    min=217.15ms med=1.39s    max=3.11s  p(90)=2.01s    p(95)=2.16s   
+     http_req_failed................: 0.00%   0 out of 1034
+     ✓ { rota:catalogo }............: 0.00%   0 out of 487
+     ✓ { rota:produto }.............: 0.00%   0 out of 487
+     http_req_receiving.............: avg=536.24ms min=82.27µs  med=484.85ms max=1.91s  p(90)=999.27ms p(95)=1.13s   
+     http_req_sending...............: avg=40.25µs  min=5.67µs   med=18.52µs  max=2.92ms p(90)=58.27µs  p(95)=109.35µs
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s     p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=680.08ms min=90.31ms  med=659.45ms max=1.96s  p(90)=1.09s    p(95)=1.2s    
+     http_reqs......................: 1034    8.38014/s
+     ✓ { rota:catalogo }............: 487     3.946932/s
+     ✓ { rota:produto }.............: 487     3.946932/s
+     iteration_duration.............: avg=4.59s    min=2.66s    med=4.47s    max=9.26s  p(90)=5.58s    p(95)=6.01s   
+     iterations.....................: 487     3.946932/s
+   ✓ login_falhou...................: 0       0/s
+     vus............................: 4       min=0          max=20
+     vus_max........................: 20      min=20         max=20
+
+time="2026-12-14T03:24:16-03:00" level=error msg="thresholds on metrics 'http_req_duration{rota:catalogo}, http_req_duration{rota:produto}' have been crossed"

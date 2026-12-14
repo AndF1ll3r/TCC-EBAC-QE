@@ -71,3 +71,16 @@ O fluxo gera senhas temporárias para duas contas na cópia descartável do runn
 - [CI da loja](https://github.com/AndF1ll3r/ecommerce-store-cypress-e2e/blob/main/.github/workflows/cypress-ci.yml)
 - [Page Object mobile](https://github.com/AndF1ll3r/testes-mobile-automacao-appium/blob/main/test/pageobjects/login.page.js)
 - [Métricas de performance](https://github.com/AndF1ll3r/ebac-performance-k6)
+
+## Entrega acadêmica
+
+- [Trabalho em PDF](TCC-EBAC-QE.pdf) e [versão editável](TCC-EBAC-QE.docx)
+- [Matriz com o resultado de cada caso](relatorios/execucao.csv)
+- [Evidência do carrinho](relatorios/C13.png) e [contrato de cupons](relatorios/api.tap)
+- [Resumo k6](relatorios/k6.txt) e [métricas em JSON](relatorios/k6.json)
+
+Em 14/12/2026, a execução local registrou 11 aprovações em 12 verificações web e 5 em 8 verificações de API. O carrinho confirmou 11 unidades. Três cadastros de cupom incompletos retornaram 201. O k6 concluiu 974 verificações de conteúdo e ultrapassou a meta proposta de p95 nas duas rotas. O modelo de regras é auxiliar. O pytest coletou os dois casos Android sem executá-los em dispositivo.
+
+Os relatórios históricos em relatorios vêm da execução local. A pasta evidencias recebe novos resultados e o pacote ZIP inclui os relatórios HTML completos. As diferenças entre o runner e o ambiente local estão descritas no trabalho.
+
+[Execução 49226765773](https://github.com/AndF1ll3r/TCC-EBAC-QE/actions/runs/49226765773) reproduziu as quatro divergências locais. O pacote de revisão inclui a cópia do artefato na pasta evidencias/actions-49226765773.

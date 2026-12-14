@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: C12
+ok 1 - C12
+  ---
+  duration_ms: 0.918911
+  type: 'test'
+  ...
+# Subtest: C13
+ok 2 - C13
+  ---
+  duration_ms: 0.117368
+  type: 'test'
+  ...
+# Subtest: C14
+ok 3 - C14
+  ---
+  duration_ms: 0.077627
+  type: 'test'
+  ...
+# Subtest: C15
+ok 4 - C15
+  ---
+  duration_ms: 0.082244
+  type: 'test'
+  ...
+# Subtest: C16
+ok 5 - C16
+  ---
+  duration_ms: 0.889606
+  type: 'test'
+  ...
+# Subtest: C17
+ok 6 - C17
+  ---
+  duration_ms: 0.083106
+  type: 'test'
+  ...
+# Subtest: C18
+ok 7 - C18
+  ---
+  duration_ms: 0.077477
+  type: 'test'
+  ...
+# Subtest: C19
+ok 8 - C19
+  ---
+  duration_ms: 0.089195
+  type: 'test'
+  ...
+# Subtest: C24a
+ok 9 - C24a
+  ---
+  duration_ms: 0.168164
+  type: 'test'
+  ...
+# Subtest: C24b
+ok 10 - C24b
+  ---
+  duration_ms: 0.186823
+  type: 'test'
+  ...
+# Subtest: C25
+ok 11 - C25
+  ---
+  duration_ms: 0.08613
+  type: 'test'
+  ...
+# Subtest: C26
+ok 12 - C26
+  ---
+  duration_ms: 0.049304
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.777676

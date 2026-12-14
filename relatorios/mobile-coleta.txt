@@ -1,0 +1,4 @@
+Mobile/test_catalogo.py::test_C44_encontrado
+Mobile/test_catalogo.py::test_C45_ausente
+
+2 tests collected in 0.16s

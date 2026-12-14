@@ -1,0 +1,106 @@
+TAP version 13
+# GET 200 registros 7
+# Subtest: C31 listar
+ok 1 - C31 listar
+  ---
+  duration_ms: 563.499728
+  type: 'test'
+  ...
+# POST [ 'code', 'amount', 'discount_type', 'description' ] 201 4654
+# Subtest: C32 cadastrar
+ok 2 - C32 cadastrar
+  ---
+  duration_ms: 231.068798
+  type: 'test'
+  ...
+# POST [ 'code', 'amount', 'discount_type', 'description' ] 201 4655
+# Subtest: C33 consultar por ID
+ok 3 - C33 consultar por ID
+  ---
+  duration_ms: 331.199993
+  type: 'test'
+  ...
+# POST [ 'code', 'amount', 'discount_type', 'description' ] 201 4656
+# POST [ 'code', 'amount', 'discount_type', 'description' ] 400 woocommerce_rest_coupon_code_already_exists
+# Subtest: C34 duplicado
+ok 4 - C34 duplicado
+  ---
+  duration_ms: 332.189434
+  type: 'test'
+  ...
+# POST [ 'amount', 'discount_type', 'description' ] 400 rest_missing_callback_param
+# Subtest: C35 sem code
+ok 5 - C35 sem code
+  ---
+  duration_ms: 102.301918
+  type: 'test'
+  ...
+# POST [ 'code', 'discount_type', 'description' ] 201 4657
+# Subtest: C35 sem amount
+not ok 6 - C35 sem amount
+  ---
+  duration_ms: 213.262146
+  type: 'test'
+  location: '/home/runner/work/TCC-EBAC-QE/TCC-EBAC-QE/API/cupons.test.js:45:38'
+  failureType: 'testCodeFailure'
+  error: 'Resposta 201'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/TCC-EBAC-QE/TCC-EBAC-QE/API/cupons.test.js:49:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# POST [ 'code', 'amount', 'description' ] 201 4658
+# Subtest: C35 sem discount_type
+not ok 7 - C35 sem discount_type
+  ---
+  duration_ms: 217.149994
+  type: 'test'
+  location: '/home/runner/work/TCC-EBAC-QE/TCC-EBAC-QE/API/cupons.test.js:45:38'
+  failureType: 'testCodeFailure'
+  error: 'Resposta 201'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/TCC-EBAC-QE/TCC-EBAC-QE/API/cupons.test.js:49:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# POST [ 'code', 'amount', 'discount_type' ] 201 4659
+# Subtest: C35 sem description
+not ok 8 - C35 sem description
+  ---
+  duration_ms: 207.647378
+  type: 'test'
+  location: '/home/runner/work/TCC-EBAC-QE/TCC-EBAC-QE/API/cupons.test.js:45:38'
+  failureType: 'testCodeFailure'
+  error: 'Resposta 201'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/TCC-EBAC-QE/TCC-EBAC-QE/API/cupons.test.js:49:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 5
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2302.818584
