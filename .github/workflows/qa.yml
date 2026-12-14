@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   validar:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,7 +17,7 @@ jobs:
   integrar:
     needs: validar
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm ci && google-chrome --version
       - run: |
           docker compose up -d
           curl --retry 25 --retry-all-errors --retry-delay 4 -fsS http://localhost/produtos/ -o /dev/null
@@ -47,7 +47,7 @@ jobs:
           done
       - name: Web
         id: web
-        run: npm run web
+        run: CHROME=$(command -v google-chrome) npm run web
       - name: API
         if: always() && steps.web.outcome != 'skipped'
         run: npm run api
